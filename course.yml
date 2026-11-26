@@ -74,14 +74,12 @@ exercises:
   - number: 7
     opens: 2026-11-30T18:00
     deadline: 2026-12-14T23:59:59
-    hidden: true
     problems:
       - !include inheritance/.inf.yml
 
   - number: 8
     opens: 2026-12-07T18:00
     deadline: 2026-12-21T23:59:59
-    hidden: true
     problems:
       - !include doublylinkedlist/.inf.yml
       - !include stack/.inf.yml
