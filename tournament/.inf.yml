@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://upload.inf.zone/schema/problem.json
+
+title: Turnier
+star_checks: [final_winner]
+slug: !check50
+files: !check50
+challenge:
+  text: "Gib nach dem Turnierbaum als letzte Zeile den Sieger des Spiels um Platz 3 aus, hier „Platz 3: England“. Darin treffen die Verlierer der beiden Halbfinals aufeinander, das stärkere Team gewinnt. Bestimme die Verlierer aus dem Baum: Die Tests ändern die Spielstärken."
+  checks: !check50 challenge
+  files: !check50 challenge
