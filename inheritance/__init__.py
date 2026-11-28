@@ -1,6 +1,8 @@
+import re
+
 import check50
 import check50.c
-import re
+
 
 @check50.check()
 def exists():
@@ -8,22 +10,28 @@ def exists():
     check50.exists("inheritance.c")
     check50.include("testing.c")
 
+
 @check50.check(exists)
 def compiles():
     """inheritance.c compiles"""
     check50.c.compile("inheritance.c", lcs50=True)
 
+
 @check50.check(exists)
 def compiles():
     """inheritance compiles"""
     check50.c.compile("inheritance.c", lcs50=True)
+
     inheritance = re.sub(r"int\s+main", "int distro_main", open("inheritance.c").read())
     testing = open("testing.c").read()
+
     with open("inheritance_test.c", "w") as f:
         f.write(inheritance)
         f.write("\n")
         f.write(testing)
+
     check50.c.compile("inheritance_test.c", lcs50=True)
+
 
 @check50.check(compiles)
 def correct_size():
@@ -36,17 +44,37 @@ def inheritance_rules_1():
     """create_family follows inheritance rules 1"""
     check50.run("./inheritance_test").stdout(".*allele_true.*").exit(0)
 
+
 @check50.check(compiles)
 def inheritance_rules_2():
     """create_family follows inheritance rules 2"""
     check50.run("./inheritance_test").stdout(".*allele_true.*").exit(0)
+
 
 @check50.check(compiles)
 def inheritance_rules_3():
     """create_family follows inheritance rules 3"""
     check50.run("./inheritance_test").stdout(".*allele_true.*").exit(0)
 
+
 @check50.check(compiles)
 def frees_memory():
     """free_family results in no memory leakages"""
-    check50.c.valgrind("./inheritance").exit(0)
+    # Not check50.c.valgrind: with valgrind 3.26 its XML report of a leak is malformed,
+    # and check50 then reports an error of its own instead of a failed check.
+    status = check50.run(
+        "valgrind -q --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all "
+        "--error-exitcode=99 ./inheritance"
+    ).exit(timeout=20)
+
+    if status == 99:
+        raise check50.Failure(
+            "valgrind found a memory error or memory that was never freed",
+            help="run valgrind ./inheritance and read its report",
+        )
+
+    if status != 0:
+        raise check50.Failure(
+            f"the program ended with exit code {status} before its memory could be checked",
+            help="run valgrind ./inheritance and read its report",
+        )
