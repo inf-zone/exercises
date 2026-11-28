@@ -53,14 +53,21 @@ def memory():
 def strengths(name, **changes):
     """Compile a copy of tournament.c with other strengths in TEAMS; returns its command."""
     code = open("tournament.c").read()
+
     for team, strength in changes.items():
-        code, count = re.subn(r'\{\s*"%s"\s*,\s*\d+\s*\}' % team, '{"%s", %d}' % (team, strength), code)
+        code, count = re.subn(
+            r'\{\s*"%s"\s*,\s*\d+\s*\}' % team, '{"%s", %d}' % (team, strength), code
+        )
+
         if count != 1:
             raise check50.Failure(
-                f'could not find {{"{team}", …}} in TEAMS', help="leave TEAMS as it is in the distribution code"
+                f'could not find {{"{team}", …}} in TEAMS',
+                help="leave TEAMS as it is in the distribution code",
             )
+
     with open(f"{name}.c", "w") as f:
         f.write(code)
+
     check50.c.compile(f"{name}.c", lcs50=True)
     return f"./{name}"
 
@@ -69,9 +76,14 @@ def last_line(command, line):
     """Fail unless *command* prints 16 lines, the last of them *line*."""
     program = check50.run(command)
     lines = program.stdout().splitlines()
+
     if len(lines) != 16:
-        raise check50.Failure(f"expected 16 lines of output (the tournament and third place), not {len(lines)}")
+        raise check50.Failure(
+            f"expected 16 lines of output (the tournament and third place), not {len(lines)}"
+        )
+
     if lines[-1] != line:
         raise check50.Failure(f'expected "{line}" as last line, not "{lines[-1]}"')
+
     if program.exitcode != 0:
         raise check50.Failure(f"expected exit code 0, not {program.exitcode}")
