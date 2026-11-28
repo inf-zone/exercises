@@ -51,18 +51,22 @@ def memory():
 
 
 def strengths(name, **changes):
-    """Compile a copy of tournament.c with other strengths in TEAMS; returns its command."""
+    """Compile a copy of tournament.c with other strengths in fill_teams; returns its command."""
     code = open("tournament.c").read()
 
+    # teams[i].name = "Frankreich"; followed by teams[i].strength = 89;
     for team, strength in changes.items():
         code, count = re.subn(
-            r'\{\s*"%s"\s*,\s*\d+\s*\}' % team, '{"%s", %d}' % (team, strength), code
+            r'(\bteams\[(\d+)\]\.name\s*=\s*"%s"\s*;\s*teams\[\2\]\.strength\s*=\s*)\d+'
+            % team,
+            r"\g<1>%d" % strength,
+            code,
         )
 
         if count != 1:
             raise check50.Failure(
-                f'could not find {{"{team}", …}} in TEAMS',
-                help="leave TEAMS as it is in the distribution code",
+                f"could not find the strength of {team} in fill_teams",
+                help="leave fill_teams as it is in the distribution code",
             )
 
     with open(f"{name}.c", "w") as f:

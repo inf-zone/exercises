@@ -34,7 +34,7 @@ int t_slots(node *n, int first, int count)
 {
     if (count == 1)
     {
-        return t_same(n->winner, TEAMS[first]);
+        return t_same(n->winner, teams[first]);
     }
 
     return t_slots(n->previous[0], first, count / 2) &&
@@ -70,6 +70,9 @@ int main(int argc, char *argv[])
     int first = atoi(argv[2]);
     int count = atoi(argv[3]);
 
+    // The teams, as main fills them
+    fill_teams();
+
     node *n = create_tournament(first, count);
 
     // Only reads the node that was returned, and none of its pointers
@@ -78,9 +81,9 @@ int main(int argc, char *argv[])
         char *final = n == NULL ? "NULL" : "?";
         for (int i = 0; n != NULL && i < TEAM_COUNT; i++)
         {
-            if (t_same(n->winner, TEAMS[i]))
+            if (t_same(n->winner, teams[i]))
             {
-                final = TEAMS[i].name;
+                final = teams[i].name;
             }
         }
 

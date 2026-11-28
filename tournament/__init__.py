@@ -82,12 +82,12 @@ def correct_size():
 
 @check50.check(correct_size)
 def starting_slots():
-    """starting slots hold the teams in the order of TEAMS"""
+    """starting slots hold the teams in the order of the array teams"""
     expect(
         "slots",
         0,
         8,
-        "the starting slots do not hold TEAMS[0], TEAMS[1], … TEAMS[7] "
+        "the starting slots do not hold teams[0], teams[1], ... teams[7] "
         "from left to right",
     )
 
@@ -106,7 +106,7 @@ def winners():
 
 @check50.check(correct_size)
 def smaller_tournaments():
-    """create_tournament works for 1, 2 and 4 teams, also from the middle of TEAMS"""
+    """create_tournament works for 1, 2 and 4 teams, also from the middle of teams"""
     for first, count in [(0, 1), (5, 1), (0, 2), (6, 2), (0, 4), (4, 4)]:
         for test in ["shape", "slots", "winners"]:
             expect(
