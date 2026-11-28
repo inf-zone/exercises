@@ -64,4 +64,4 @@ def test_reject_empty():
 
 def coins(num):
     # regex that matches `num` not surrounded by any other numbers (so coins(2) won't match e.g. 123)
-    return fr"(?<!\d){num}(?!\d)"
+    return rf"(?<!\d){num}(?!\d)"
