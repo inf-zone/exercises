@@ -1,7 +1,11 @@
 import re
+from pathlib import Path
 
 import check50
 import check50.c
+
+# The memory check several problems share, by path (see _valgrind/__init__.py)
+valgrind = check50.import_checks(Path(__file__).resolve().parent.parent / "_valgrind")
 
 
 @check50.check()
@@ -60,21 +64,4 @@ def inheritance_rules_3():
 @check50.check(compiles)
 def frees_memory():
     """free_family results in no memory leakages"""
-    # Not check50.c.valgrind: with valgrind 3.26 its XML report of a leak is malformed,
-    # and check50 then reports an error of its own instead of a failed check.
-    status = check50.run(
-        "valgrind -q --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all "
-        "--error-exitcode=99 ./inheritance"
-    ).exit(timeout=20)
-
-    if status == 99:
-        raise check50.Failure(
-            "valgrind found a memory error or memory that was never freed",
-            help="run valgrind ./inheritance and read its report",
-        )
-
-    if status != 0:
-        raise check50.Failure(
-            f"the program ended with exit code {status} before its memory could be checked",
-            help="run valgrind ./inheritance and read its report",
-        )
+    valgrind.check("./inheritance")

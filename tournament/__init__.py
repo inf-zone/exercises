@@ -1,7 +1,11 @@
 import re
+from pathlib import Path
 
 import check50
 import check50.c
+
+# The memory check several problems share, by path (see _valgrind/__init__.py)
+valgrind = check50.import_checks(Path(__file__).resolve().parent.parent / "_valgrind")
 
 EXPECTED = """Finale: Sieger Spanien
     Halbfinale: Sieger Spanien
@@ -158,32 +162,7 @@ def compare(command, text):
 @check50.check(compiles)
 def frees_memory():
     """runs without memory errors, and free_tournament frees all memory"""
-    memory("./tournament")
-
-
-def memory(command):
-    """Fail unless *command* runs under valgrind without errors and leaks."""
-    # Not check50.c.valgrind: with valgrind 3.26 its XML report of a leak is malformed,
-    # and check50 then reports an error of its own instead of a failed check.
-    status = check50.run(
-        "valgrind -q --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all "
-        f"--error-exitcode=99 {command}"
-    ).exit(timeout=20)
-
-    if status == 99:
-        raise check50.Failure(
-            "valgrind found a memory error or memory that was never freed",
-            help=f"run valgrind {command} and read its report",
-        )
-
-    if status == 1:
-        raise check50.Failure("the program ended with exit code 1", help=STILL_NULL)
-
-    if status != 0:
-        raise check50.Failure(
-            f"the program crashed (exit code {status}) before its memory could be checked",
-            help=f"run valgrind {command} and read its report",
-        )
+    valgrind.check("./tournament", exit_help=STILL_NULL)
 
 
 def expect(test, first, count, message):

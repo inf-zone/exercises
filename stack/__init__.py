@@ -1,7 +1,11 @@
 import re
+from pathlib import Path
 
 import check50
 import check50.c
+
+# The memory check several problems share, by path (see _valgrind/__init__.py)
+valgrind = check50.import_checks(Path(__file__).resolve().parent.parent / "_valgrind")
 
 
 @check50.check()
@@ -113,13 +117,11 @@ def ends():
 @check50.check(compiles)
 def memory():
     """frees all memory"""
-    program = check50.c.valgrind("./stack")
-
     # Popping to empty before clearing catches a head left pointing at a freed node.
-    for entry in [*push_all(4, 7), "3", "3", *push_all(10, 12), "3", "5", *push_all(3, 5), "0"]:
-        program.stdin(entry, prompt=False)
-
-    program.exit(0, timeout=20)
+    valgrind.check(
+        "./stack",
+        [*push_all(4, 7), "3", "3", *push_all(10, 12), "3", "5", *push_all(3, 5), "0"],
+    )
 
 
 def menu(*inputs):

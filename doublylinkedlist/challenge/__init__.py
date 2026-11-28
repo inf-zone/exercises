@@ -62,10 +62,7 @@ def delete_still_works():
 @check50.check(compiles)
 def memory():
     """frees all memory"""
-    program = check50.c.valgrind("./doublylinkedlist")
-
-    inputs = [*problem.insert(7, 4, 12, 10), "5", "7", "5", "12", "6", *problem.insert(5, 3), "0"]
-    for entry in inputs:
-        program.stdin(entry, prompt=False)
-
-    program.exit(0, timeout=20)
+    problem.valgrind.check(
+        "./doublylinkedlist",
+        [*problem.insert(7, 4, 12, 10), "5", "7", "5", "12", "6", *problem.insert(5, 3), "0"],
+    )

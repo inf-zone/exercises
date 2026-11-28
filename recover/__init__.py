@@ -1,5 +1,10 @@
+from pathlib import Path
+
 import check50
 import check50.c
+
+# The memory check several problems share, by path (see _valgrind/__init__.py)
+valgrind = check50.import_checks(Path(__file__).resolve().parent.parent / "_valgrind")
 
 HASHES = [
     "6e2e4e56677e55cda750a2c0bc1c96fb4952ee37aafcc0810d0d5a883834abee",  # 000.jpg
@@ -96,7 +101,5 @@ def last_image():
 @check50.check(last_image)
 def memory():
     """program is free of memory errors"""
-    code = check50.c.valgrind("./recover card.raw").exit(timeout=10)
-    if code != 0:
-        raise check50.Failure("valgrind returned a segfault")
+    valgrind.check("./recover card.raw")
 

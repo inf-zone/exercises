@@ -1,7 +1,11 @@
 import re
+from pathlib import Path
 
 import check50
 import check50.c
+
+# The memory check several problems share, by path (see _valgrind/__init__.py)
+valgrind = check50.import_checks(Path(__file__).resolve().parent.parent / "_valgrind")
 
 
 @check50.check()
@@ -136,12 +140,10 @@ def ends():
 @check50.check(compiles)
 def memory():
     """frees all memory"""
-    program = check50.c.valgrind("./doublylinkedlist")
-
-    for entry in [*insert(4, 7, 10, 12), "5", "7", "5", "12", "6", *insert(3, 5), "0"]:
-        program.stdin(entry, prompt=False)
-
-    program.exit(0, timeout=20)
+    valgrind.check(
+        "./doublylinkedlist",
+        [*insert(4, 7, 10, 12), "5", "7", "5", "12", "6", *insert(3, 5), "0"],
+    )
 
 
 def menu(*inputs):

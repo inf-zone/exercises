@@ -47,7 +47,7 @@ def other_final():
 @check50.check(compiles)
 def memory():
     """runs without memory errors and frees all memory"""
-    problem.memory("./tournament")
+    problem.valgrind.check("./tournament", exit_help=problem.STILL_NULL)
 
 
 def strengths(name, **changes):
