@@ -87,7 +87,6 @@ exercises:
   - number: 9
     opens: 2026-12-14T18:00
     deadline: 2027-01-18T23:59:59
-    hidden: true
     problems:
       - !include readability/sentimental/.inf.yml
       - !include outdated/.inf.yml
@@ -96,7 +95,6 @@ exercises:
   - number: 10
     opens: 2026-12-21T18:00
     deadline: 2027-01-25T23:59:59
-    hidden: true
     problems:
       - !include mastodon/load/.inf.yml
       - !include mastodon/filter/.inf.yml
