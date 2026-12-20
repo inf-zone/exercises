@@ -122,5 +122,22 @@ extras:
   - !include stadtlandfluss/sum/.inf.yml
   - !include stadtlandfluss/random/.inf.yml
 
+project:
+  registration:
+    opens: 2026-12-21T22:00
+    deadline: 2027-01-17T23:59:59
+  deadline: 2027-03-01T23:59:59
+  team_size: 2
+  video:
+    min_seconds: 45
+    max_seconds: 180
+  readme_words: 300
+  milestones:
+    - key: fair
+      label: Projektmesse
+      time: 2027-02-01T12:00
+      effect: capture
+      note: Bis dahin läuft ein Prototyp.
+
 messages:
   - Midterm am 7. Dezember.
