@@ -94,7 +94,6 @@ exercises:
   - number: 10
     opens: 2026-12-21T18:00
     deadline: 2027-01-25T23:59:59
-    hidden: true
     problems:
       - !include jar/.inf.yml
       - !include mastodon/load/.inf.yml
