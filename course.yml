@@ -139,4 +139,5 @@ project:
       note: Bis dahin läuft ein Prototyp.
 
 messages:
-  - Midterm am 7. Dezember.
+  #- Midterm am 7. Dezember.
+  - Projekt anmelden bis 17. Januar.
