@@ -123,7 +123,7 @@ extras:
 
 project:
   registration:
-    opens: 2026-12-21T22:00
+    opens: 2026-12-21T17:45
     deadline: 2027-01-17T23:59:59
   deadline: 2027-03-01T23:59:59
   team_size: 2
