@@ -130,7 +130,7 @@ def loads():
         raise check50.Failure("expected timeline_hashtag to be called with limit=10")
 
 
-@check50.check(loads)
+@check50.check(imports)
 def load_toots():
     """load returns a Toot for each status"""
     module = load_module()
