@@ -125,7 +125,7 @@ project:
   registration:
     opens: 2026-12-21T17:45
     deadline: 2027-01-17T23:59:59
-  deadline: 2027-03-01T23:59:59
+  deadline: 2027-03-09T23:59:59
   team_size: 2
   video:
     min_seconds: 45
